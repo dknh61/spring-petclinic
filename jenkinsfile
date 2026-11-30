@@ -29,7 +29,7 @@ pipeline {
     }
     post {
         success {
-            archiveArtifacts artifacts: 'target/*.jar', excludes: '**/*.map', fingerprint: true, allowEmptyArchive: false
+            archiveArtifacts artifacts: 'target/*.jar', fingerprint: true, allowEmptyArchive: false
         }
     }
 }
