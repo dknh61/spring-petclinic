@@ -25,6 +25,7 @@ environment {
             }
         }
     }
+
 post {
   success {
     archiveArtifacts artifacts: 'dist/**/*.zip', excludes: '**/*.map', fingerprint: true
