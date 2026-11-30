@@ -6,7 +6,6 @@ pipeline {
             args '-v $HOME/.m2:/tmp/.m2'
         }
     }
-
     environment {
         MAVEN_OPTS = '-Dmaven.repo.local=/tmp/.m2/repository'
     }
@@ -30,7 +29,6 @@ pipeline {
             }
         }
     }
-
     post {
         success {
             archiveArtifacts artifacts: 'target/*.jar', excludes: '**/*.map', fingerprint: true, allowEmptyArchive: false
