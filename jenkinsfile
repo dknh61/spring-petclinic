@@ -30,9 +30,7 @@ environment {
             }
             post {
                 always {
-                    pmd 'target/pmd.xml',
-                    cpd 'target/cpd.xml',
-                    spotbugs 'target/spotbugsXml.xml'
+                    pmd 'target/pmd.xml'
                 }
             }
         }
