@@ -1,0 +1,28 @@
+pipeline {
+    agent any
+
+    environment {
+        MAVEN_OPTS = "-Dmaven.repo.local=/tmp/.m2/repository"
+    }
+
+    stages {
+        stage('Performance') {
+            steps {
+                sh '''
+                    docker run --rm \
+                      -v "$WORKSPACE:/work" \
+                      --entrypoint jmeter \
+                      dhanasekarsiva/jmeter:v5.6.3 \
+                      -n -f \
+                      -t /work/performance/test.jmx \
+                      -l /work/performance/results.jtl
+                '''
+            }
+            post {
+                always {
+                    perfReport sourceDataFiles: 'performance/results.jtl'
+                }
+            }
+        }
+    }
+}
