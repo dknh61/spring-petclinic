@@ -28,11 +28,6 @@ environment {
             steps {
                 sh 'mvn site'
             }
-            post {
-                always {
-                    pmd 'target/pmd.xml'
-                }
-            }
         }
 
         stage('Deliver') {
