@@ -2,34 +2,45 @@ pipeline {
     agent {
         docker {
             image 'maven:3.9.2-amazoncorretto-17-debian-bookworm'
-            // Le volume pointe vers le même dossier que maven.repo.local
-            args '-v $HOME/.m2:/tmp/.m2'
+            args '-v /root/.m2:/root/.m2'
         }
     }
-    environment {
-        MAVEN_OPTS = '-Dmaven.repo.local=/tmp/.m2/repository'
+environment {
+        MAVEN_OPTS = "-Dmaven.repo.local=/tmp/.m2/repository"
     }
     stages {
         stage('Build') {
             steps {
-                // -DskipTests compile les tests sans les exécuter
                 sh 'mvn -B -DskipTests clean package'
             }
         }
         stage('Test') {
             steps {
-                sh 'mvn -B test'
+                sh 'mvn test'
             }
             post {
                 always {
-                    junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml'
+                    junit 'target/surefire-reports/*.xml'
                 }
             }
         }
-    }
-    post {
-        success {
-            archiveArtifacts artifacts: 'target/*.jar', fingerprint: true, allowEmptyArchive: false
+        stage('Analyse') {
+            steps {
+                sh 'mvn site'
+            }
+            post {
+                always {
+                    pmd 'target/pmd.xml',
+                    cpd 'target/cpd.xml',
+                    spotbugs 'target/spotbugsXml.xml'
+                }
+            }
+        }
+
+        stage('Deliver') {
+            steps {
+                sh './jenkins/scripts/deliver.sh'
+            }
         }
     }
 }
