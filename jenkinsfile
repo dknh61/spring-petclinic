@@ -32,10 +32,10 @@ environment {
                 always {
                     recordIssues(
                         tools: [
-                            checkStyle(pattern: 'target/checkstyle.xml'),
-                            pmdParser(pattern: 'target/pmd.xml'),
-                            cpd(pattern: 'target/cpd.xml'),
-                            spotBugs(pattern: 'target/spotbugsXml.xml')
+                            checkStyle(pattern: '**/target/checkstyle.xml'),
+                            pmdParser(pattern: '**/target/pmd.xml'),
+                            cpd(pattern: '**/target/cpd.xml'),
+                            spotBugs(pattern: '**/target/spotbugsXml.xml')
                         ]
                     )
                 }
